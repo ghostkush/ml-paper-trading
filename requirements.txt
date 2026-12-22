@@ -1,0 +1,4 @@
+# Pinned for reproducibility. Packages are added per milestone, only when used.
+alpaca-py==0.45.0
+python-dotenv==1.2.4
+requests==2.34.2   # imported directly for network error handling

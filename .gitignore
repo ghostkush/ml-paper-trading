@@ -1,0 +1,22 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Data: rebuilt by the pipeline, not versioned ----
+data/*
+!data/.gitkeep
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/
+.idea/
