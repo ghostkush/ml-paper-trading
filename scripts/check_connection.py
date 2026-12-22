@@ -11,7 +11,7 @@ import sys
 from alpaca.common.exceptions import APIError
 from requests.exceptions import RequestException
 
-from src.broker import get_trading_client
+from trader.broker import get_trading_client
 
 
 def mask_account_number(account_number: str) -> str:

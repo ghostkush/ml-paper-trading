@@ -12,6 +12,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # ---- Paths ------------------------------------------------------------------
+# Resolves to the repo root because the package is installed in editable
+# mode (pip install -e .), so __file__ points at this source file.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = PROJECT_ROOT / ".env"
 DATA_DIR = PROJECT_ROOT / "data"

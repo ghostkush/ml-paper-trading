@@ -8,7 +8,7 @@ paper-only safeguard is enforced in exactly one place.
 # ---- Imports ----------------------------------------------------------------
 from alpaca.trading.client import TradingClient
 
-from src import config
+from trader import config
 
 
 def get_trading_client() -> TradingClient:
