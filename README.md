@@ -28,6 +28,7 @@ a change log for any later revisions.
 ├── scripts/
 │   ├── check_connection.py
 │   └── check_data_access.py
+│   └── check_symbol_history.py
 ├── notebooks/           # backtest and charts
 ├── docs/
 │   └── design.md        # strategy design doc
