@@ -24,11 +24,15 @@ a change log for any later revisions.
 ```
 ├── trader/
 │   ├── config.py        # all paths and settings in one place
-│   └── broker.py        # Alpaca connection (paper-only safeguard)
+│   ├── broker.py        # Alpaca connection (paper-only safeguard)
+│   └── data/            # data pipeline, one module per step
+│       └── calendar.py  # trading days, weekly signal and execution dates
 ├── scripts/
+│   ├── build_dataset.py # one command to rebuild the research dataset
 │   ├── check_connection.py
-│   └── check_data_access.py
+│   ├── check_data_access.py
 │   └── check_symbol_history.py
+├── tests/               # pytest suite
 ├── notebooks/           # backtest and charts
 ├── docs/
 │   └── design.md        # strategy design doc
@@ -56,6 +60,11 @@ a change log for any later revisions.
 5. Check historical data access:
    ```bash
    python scripts/check_data_access.py
+   ```
+6. Run the tests, then build the dataset:
+   ```bash
+   pytest
+   python scripts/build_dataset.py
    ```
 
 ## Roadmap

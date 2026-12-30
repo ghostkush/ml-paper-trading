@@ -8,5 +8,9 @@ version = "0.1.0"
 description = "ML-ranked S&P 500 strategy, paper traded weekly on Alpaca"
 requires-python = ">=3.11"
 
-[tool.setuptools]
-packages = ["trader"]
+# Install trader and every subpackage (trader.data, ...), nothing else.
+[tool.setuptools.packages.find]
+include = ["trader*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

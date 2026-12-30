@@ -10,7 +10,7 @@ this point are logged in the change log at the end, with a reason.
 |---|---|
 | Question | Does ML ranking beat 12-1 momentum and SPY, net of costs, out of sample? |
 | Success test | Net Sharpe difference vs baseline, block-bootstrap 95% interval; a null result is valid |
-| Universe | Point-in-time S&P 500 members, from free Wikipedia-derived history |
+| Universe | Point-in-time S&P 500 members, from free `fja05680/sp500` history (pinned) |
 | Data | Alpaca full-market daily bars from 2016; price and volume only |
 | Target | Cross-sectional percentile rank of next week's return |
 | Features | 12, in six families, rank-normalized weekly |
@@ -52,24 +52,36 @@ all hyperparameters are frozen. Dates are set in Section 6.
 **Universe.** Stocks that were S&P 500 members *on each rebalance date*, not
 today's members.
 
-**Membership source.** Free point-in-time membership derived from
-Wikipedia's S&P 500 change history (for example, the `index-constitution`
-package). The exact source is chosen and validated in Milestone 3. Chosen
-over licensed data (CRSP) so the full pipeline is public and anyone can
-rerun it.
+**Membership source.** The `fja05680/sp500` historical components (MIT
+license), pinned to commit `6dbde3d` so the dataset rebuilds identically. It
+records 503 to 507 members per date since 2016 and each ticker as it traded
+on that date. Chosen over the `index-constitution` package, which had
+cleaner company identities but missing members and dating errors, and over
+licensed data (CRSP) so the full pipeline is public and anyone can rerun it.
 
-**Ticker changes.** Mapped through the source's ticker-change history so a
-company keeps one identity across symbols (for example, FB to META).
-Alpaca's bars request also has an `asof` parameter that may resolve
-historical symbols; Milestone 3 confirms which approach to use.
+**Renamed tickers.** Alpaca links renamed tickers to one company history
+(tested: FB and META return the same series from 2016), so a rename keeps
+its full price history.
+
+**Reused tickers.** When a ticker passes to a different company (for
+example, FOXA from Twenty-First Century Fox to Fox Corp in 2019), Alpaca
+returns one stitched series. The pipeline cuts the series at each reuse
+date, listed in a committed reference file (`ticker_breaks.csv`) with dates,
+both companies and a source; the new company starts with no history. A test
+re-runs a cross-check between the two membership sources on every build:
+every flagged candidate must be a listed break or a reviewed false alarm.
 
 **Residual survivorship bias.** Correct membership does not help if price
-data is missing for stocks that later left the index. Milestone 3 measures
-price coverage for removed and delisted names and reports the share of
-member-weeks with usable prices.
+data is missing for stocks that later left the index. Tests show Alpaca
+keeps delisted histories (Twitter to its last trading day in October 2022,
+Silicon Valley Bank to March 9, 2023). Milestone 3 measures price coverage
+across the full universe and reports the share of member-weeks with usable
+prices.
 
-**Delisting during a holding period.** The position exits at the last
-available price. The number of such events is counted and reported.
+**Delisting during a holding period.** Acquisitions and buyouts exit at the
+last available price. Failures (bankruptcy, seizure, collapse), identified
+from a deletion log that records why each company left, exit at -100%. The
+number of each kind of event is counted and reported.
 
 ## 3. Data
 
@@ -361,7 +373,7 @@ configuration tried (tuning grid and variants). Not the pass/fail bar
 |---|---|---|
 | 1 | Free membership data is not verified against a licensed source | 2 |
 | 2 | Some removed or delisted stocks may lack prices; coverage is measured | 2 |
-| 3 | Delisted holdings exit at the last price, not the true delisting return | 2 |
+| 3 | Delisted acquisitions exit at the last price, failures at -100%; neither is the exact delisting return | 2 |
 | 4 | About 10 years of data, US large caps only: limited statistical power | 3 |
 | 5 | Price and volume only; no fundamentals | 3 |
 | 6 | No size or sector controls; dollar volume stands in for size | 5 |
@@ -394,4 +406,6 @@ data it was not built from.
 
 | Date | Section | Change | Reason |
 |---|---|---|---|
-| | | | |
+| 2026-12-30 | 2 | Failed companies exit at -100% instead of the last available price | The symbol-history test showed Silicon Valley Bank's last price (about $106) before a near-total loss; the last-price rule would overstate returns |
+| 2026-12-30 | 2 | Membership source fixed as `fja05680/sp500` at commit `6dbde3d` | The doc left the source open for Milestone 3; chosen after comparing two free sources against known index history |
+| 2026-12-30 | 2 | Reused tickers cut at a listed break date, with a cross-check test | The symbol-history test showed Alpaca stitches a reused ticker (FOXA) into one series across two companies |
