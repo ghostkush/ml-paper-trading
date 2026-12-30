@@ -26,6 +26,12 @@ NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"
 DATA_RAW_DIR = DATA_DIR / "raw"
 DATA_PROCESSED_DIR = DATA_DIR / "processed"
 CALENDAR_FILE = DATA_RAW_DIR / "trading_calendar.parquet"
+MEMBERSHIP_RAW_DIR = DATA_RAW_DIR / "membership"
+PERIODS_FILE = DATA_PROCESSED_DIR / "membership_periods.parquet"
+UNIVERSE_FILE = DATA_PROCESSED_DIR / "universe.parquet"
+
+# Hand-reviewed ticker cases. Committed, unlike everything in data/.
+TICKER_REVIEWS_FILE = PROJECT_ROOT / "trader" / "data" / "reference" / "ticker_reviews.csv"
 
 # ---- Research window --------------------------------------------------------
 # Fixed dates so the research dataset rebuilds identically (design doc,
@@ -36,6 +42,18 @@ DATA_END = date(2026, 12, 31)
 # Extra calendar days fetched past DATA_END so the last week in the window
 # still has its execution date and the next week's execution date.
 CALENDAR_LOOKAHEAD_DAYS = 14
+
+# ---- S&P 500 membership -----------------------------------------------------
+# Pinned to one commit, so the source cannot change under us.
+MEMBERSHIP_COMMIT = "6dbde3d1160add8a45ce407d226929854229f8c9"
+MEMBERSHIP_URL = f"https://raw.githubusercontent.com/fja05680/sp500/{MEMBERSHIP_COMMIT}"
+PERIODS_SOURCE_NAME = "S&P 500 Ticker Intervals.csv"
+SNAPSHOTS_SOURCE_NAME = "S&P 500 Historical Components.csv"
+
+# The index holds about 503 share classes; a week outside this range means
+# the membership data is broken.
+MIN_WEEKLY_MEMBERS = 495
+MAX_WEEKLY_MEMBERS = 510
 
 # ---- Secrets (loaded from .env, never hardcoded) ----------------------------
 load_dotenv(ENV_FILE)

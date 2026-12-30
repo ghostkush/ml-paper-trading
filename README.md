@@ -26,12 +26,16 @@ a change log for any later revisions.
 │   ├── config.py        # all paths and settings in one place
 │   ├── broker.py        # Alpaca connection (paper-only safeguard)
 │   └── data/            # data pipeline, one module per step
-│       └── calendar.py  # trading days, weekly signal and execution dates
+│       ├── calendar.py  # trading days, weekly signal and execution dates
+│       ├── membership.py # weekly point-in-time S&P 500 universe
+│       ├── checks.py    # data checks that stop the build
+│       └── reference/   # hand-reviewed ticker cases
 ├── scripts/
 │   ├── build_dataset.py # one command to rebuild the research dataset
 │   ├── check_connection.py
 │   ├── check_data_access.py
-│   └── check_symbol_history.py
+│   ├── check_symbol_history.py
+│   └── check_ticker_identity.py
 ├── tests/               # pytest suite
 ├── notebooks/           # backtest and charts
 ├── docs/

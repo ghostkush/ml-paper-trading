@@ -1,0 +1,21 @@
+ticker,action,effective_date,reason
+COR,none,,Alpaca returns Cencora (formerly ABC) and not the ticker's earlier user
+D,none,,Dating error in the second source; Dominion Energy was a member throughout
+DD,cut,2017-09-01,Old DuPont merged into DowDuPont; Alpaca runs its series on past the merger
+DOC,none,,Alpaca returns Healthpeak (formerly PEAK) and not the ticker's earlier user Physicians Realty
+DOW,cut,2019-04-02,New Dow Inc. began trading; Alpaca joins it to Dow Chemical's earlier prices
+EQT,none,,Same company left the index and rejoined
+FISV,none,,Same company; Fiserv traded as FI from 2023 to 2025 and then took FISV back
+FOX,cut,2019-03-19,Fox Corporation took the ticker from Twenty-First Century Fox (class B); assumed to behave like FOXA
+FOXA,cut,2019-03-19,Fox Corporation took the ticker from Twenty-First Century Fox (class A); Alpaca returns one joined series
+FSLR,none,,Same company left the index and rejoined
+ILMN,none,,Same company left the index and rejoined
+IR,split,2020-03-02,Gardner Denver took the name and ticker; old Ingersoll-Rand became TT. Alpaca separates the two by lookup date
+P,none,,Alpaca returns Everpure (formerly PSTG) and not the ticker's earlier user
+PCG,none,,Same company left the index and rejoined
+Q,none,,Quintiles IMS (now IQV) and Qnity are separate periods; Alpaca separates them by lookup date
+SNDK,none,,Old SanDisk and the 2025 spin-off are separate periods; Alpaca separates them by lookup date
+SRE,none,,Dating error in the second source; Sempra was a member throughout
+TROW,none,,Dating error in the second source; T. Rowe Price was a member throughout
+UA,cut,2016-12-07,Ticker moved from class A to class C shares; Alpaca attaches class A's earlier prices to it
+UAA,cut,2016-12-07,Class A shares took this ticker; Alpaca attaches class C's earlier prices to it

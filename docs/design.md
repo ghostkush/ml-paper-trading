@@ -59,17 +59,38 @@ on that date. Chosen over the `index-constitution` package, which had
 cleaner company identities but missing members and dating errors, and over
 licensed data (CRSP) so the full pipeline is public and anyone can rerun it.
 
-**Renamed tickers.** Alpaca links renamed tickers to one company history
-(tested: FB and META return the same series from 2016), so a rename keeps
-its full price history.
+**Ticker lookup.** A ticker can pass from one company to another, so it does
+not identify a stock on its own. Each membership period (one unbroken
+stretch of one ticker in the index) is fetched from Alpaca as of a date
+inside that period, which returns the company that held the ticker then.
+Tested on nine tickers: IR, Q, SNDK, DOC, COR and P resolve correctly this
+way, and renames such as FB to META keep their full history.
 
-**Reused tickers.** When a ticker passes to a different company (for
-example, FOXA from Twenty-First Century Fox to Fox Corp in 2019), Alpaca
-returns one stitched series. The pipeline cuts the series at each reuse
-date, listed in a committed reference file (`ticker_breaks.csv`) with dates,
-both companies and a source; the new company starts with no history. A test
-re-runs a cross-check between the two membership sources on every build:
-every flagged candidate must be a listed break or a reviewed false alarm.
+**Exceptions.** A committed reference file (`ticker_reviews.csv`) lists every
+reviewed ticker with its reason. Two kinds need action:
+- *Split:* IR is one period in the source but two companies, divided at
+  2020-03-02.
+- *Cut:* FOX, FOXA, DOW, DD, UA and UAA return one series covering two
+  securities, so prices are not allowed to cross the listed date. A position
+  held at a cut exits at the last price before it.
+
+DowDuPont (DWDP) is treated as a continuation of Dow Chemical, as Alpaca
+does; a cut there would exclude it for its first year.
+
+**Stock identity.** Periods whose raw closing prices match on every shared day
+are the same stock and share one `security_id`, named after the ticker and
+start date of the earliest period. Features, holdings and turnover use this
+ID, so a rename is not counted as a trade. At a cut the ID changes, which can
+add one extra sell and buy.
+
+**Build checks.** The build stops if any of these fail:
+- Every ticker that may have changed hands is in the reference file. These
+  are tickers the second source dates much later, and tickers that left the
+  index and came back.
+- Each week has 495 to 510 members, with no ticker listed twice.
+- The source's two files give the same members on every signal date.
+- Old and new tickers show the same price just before a rename, and no two
+  stocks in one week share a price series (added with the price step).
 
 **Residual survivorship bias.** Correct membership does not help if price
 data is missing for stocks that later left the index. Tests show Alpaca
@@ -409,3 +430,6 @@ data it was not built from.
 | 2026-12-30 | 2 | Failed companies exit at -100% instead of the last available price | The symbol-history test showed Silicon Valley Bank's last price (about $106) before a near-total loss; the last-price rule would overstate returns |
 | 2026-12-30 | 2 | Membership source fixed as `fja05680/sp500` at commit `6dbde3d` | The doc left the source open for Milestone 3; chosen after comparing two free sources against known index history |
 | 2026-12-30 | 2 | Reused tickers cut at a listed break date, with a cross-check test | The symbol-history test showed Alpaca stitches a reused ticker (FOXA) into one series across two companies |
+| 2026-12-30 | 2 | Tickers looked up as of their membership date; cuts kept only for six tickers (replaces the previous entry's rule) | A price comparison showed the lookup separates most companies correctly, and that cutting IR would have deleted almost three years of valid Gardner Denver prices |
+| 2026-12-30 | 2 | Stocks tracked by a `security_id` built from matching price series | Without it, a rename such as FB to META would count as a sell and a buy, with costs |
+| 2026-12-30 | 2 | Cross-check also flags tickers that left the index and came back | The first version missed DD, which passed from old DuPont to the former DowDuPont |
